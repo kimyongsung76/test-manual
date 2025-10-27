@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>메뉴별 이미지 보기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      margin: 0;
+    }
+    #menu {
+      width: 200px;
+      background: #f0f0f0;
+      padding: 10px;
+      box-sizing: border-box;
+      border-right: 1px solid #ccc;
+    }
+    #menu button {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      cursor: pointer;
+      border: none;
+      background: #fff;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    #menu button:hover, #menu button.active {
+      background: #007bff;
+      color: white;
+    }
+    #viewer {
+      flex: 1;
+      padding: 10px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+    }
+    #viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="menu">
+    <button onclick="showImage('image1.png')" id="btn1" class="active">도어락 300</button>
+    <button onclick="showImage('image2.png')" id="btn2">도어락 400</button>
+    <button onclick="showImage('image3.png')" id="btn3">도어락 500</button>
+  </div>
+
+  <div id="viewer">
+    <img src="image1.png" alt="메뉴 1 이미지" id="displayImage" />
+  </div>
+
+  <script>
+    function showImage(imgFile) {
+      const imgElement = document.getElementById('displayImage');
+      imgElement.src = imgFile;
+      imgElement.alt = imgFile;
+
+      // 메뉴 버튼 상태 변경
+      document.querySelectorAll('#menu button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const clickedBtn = Array.from(document.querySelectorAll('#menu button'))
+        .find(btn => btn.getAttribute('onclick').includes(imgFile));
+      clickedBtn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
